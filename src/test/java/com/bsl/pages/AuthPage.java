@@ -25,7 +25,7 @@ public class AuthPage {
         $("#select-server").$(".dropdown-toggle").click();
         //Searching dropdown option by its text
         $("#server-dropdown").$(byText(dotenv.get("SERVER_TPADMIN"))).click();
-        $("#select-server\\:loginBtn").click();
+        $(".form-control.btn.btn-primary").click();
         webdriver().shouldHave(urlContaining(dotenv.get("HOME_URL")));
 
     }

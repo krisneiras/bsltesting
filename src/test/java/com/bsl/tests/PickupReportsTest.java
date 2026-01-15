@@ -11,15 +11,13 @@ import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static com.codeborne.selenide.WebDriverConditions.urlContaining;
 
-public class PickupReportsTest extends LoginTest {
+public class PickupReportsTest extends BaseClassTest {
 
 
     @Test
     void confirmPickup(){
 
-        Configuration.holdBrowserOpen = true;
-        navigateToModule("menu-item_3","");
-        $(byText("PickUp reports")).shouldBe(visible).click(); //Los elementos de la lista no tienen un submenuID
+        sideMenuPage.navigateToModule("menu-item_3","PickUp reports");
         webdriver().shouldHave(urlContaining(dotenv.get("PICKUP_URL")));
 
         $("#item-sales-daterange-input-1").setValue(dotenv.get("TEST_DATE"));

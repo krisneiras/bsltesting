@@ -13,8 +13,7 @@ public class ConsultItemTest extends BaseClassTest {
     @Test
     void setFilters() {
 
-        sideMenuPage.navigateToModule("menu-item_5","");
-        $(byText("Search Item")).shouldBe(visible).click();
+        sideMenuPage.navigateToModule("menu-item_5","Search Item");
 
         $(byText("0 selected")).click();
         $(byText("6101020 - 6101020 PRPA S0097")).click();

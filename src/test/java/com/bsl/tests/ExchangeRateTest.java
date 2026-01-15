@@ -21,7 +21,7 @@ public class ExchangeRateTest extends BaseClassTest {
         // ===============================
         // Navegación al módulo Exchange Rate
         // ===============================
-        sideMenuPage.navigateToModule("menu-item_6","menu-item_32");
+        sideMenuPage.navigateToModule("menu-item_6","Store Parameters");
         $(byText("Exchange Rate")).click();
 
         // ===============================

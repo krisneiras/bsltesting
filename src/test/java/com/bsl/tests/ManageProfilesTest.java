@@ -54,8 +54,8 @@ public class ManageProfilesTest extends BaseClassTest {
 
     private void enterManageProfiles(){
 
-        sideMenuPage.navigateToModule("menu-item_7","");
-        $(byText("Manage Profiles")).click();
+        sideMenuPage.navigateToModule("menu-item_7","Manage Profiles");
+
     }
 
 }

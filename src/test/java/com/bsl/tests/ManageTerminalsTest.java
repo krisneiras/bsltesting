@@ -54,8 +54,8 @@ public class ManageTerminalsTest extends BaseClassTest{
 
     private void enterManageTerminals(){
 
-        sideMenuPage.navigateToModule("menu-item_7","");
-        $(byText("Manage Terminals")).click();
+        sideMenuPage.navigateToModule("menu-item_7","Manage Terminals");
+
 
     }
 

@@ -1,11 +1,8 @@
 package com.bsl.tests;
 
-import com.codeborne.selenide.Condition;
-import org.junit.jupiter.api.Test;
 
+import org.junit.jupiter.api.Test;
 import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Condition.visible;
-import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
 
@@ -14,8 +11,7 @@ public class ConsultVoucherTest extends BaseClassTest {
     @Test
     void voucherConsult () {
 
-        sideMenuPage.navigateToModule("menu-item_5", "");
-        $(byText("Search Vouchers")).shouldBe(visible).click();
+        sideMenuPage.navigateToModule("menu-item_5", "Search Vouchers");
 
         $(".form-control.daterange").setValue(dotenv.get("TEST_DATE"));
 

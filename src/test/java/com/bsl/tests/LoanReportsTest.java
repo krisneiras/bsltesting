@@ -14,9 +14,8 @@ public class LoanReportsTest extends BaseClassTest {
     @Test
 
     void enterLoans() {
-        Configuration.holdBrowserOpen = true;
-        sideMenuPage.navigateToModule("menu-item_3","");
-        $(byText("Loan reports")).shouldBe(visible).click(); //Los elementos de la lista no tienen un submenuID
+
+        sideMenuPage.navigateToModule("menu-item_3","Loan reports");
         webdriver().shouldHave(urlContaining(dotenv.get("LOAN_URL")));
 
         $("#item-sales-daterange-input-1").setValue(dotenv.get("TEST_DATE"));
