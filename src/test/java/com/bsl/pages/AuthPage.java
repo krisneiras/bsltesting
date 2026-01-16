@@ -1,5 +1,7 @@
 package com.bsl.pages;
 
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.Selenide;
 import io.github.cdimascio.dotenv.Dotenv;
 
 import static com.codeborne.selenide.Condition.exist;
@@ -14,6 +16,12 @@ public class AuthPage {
     public void loginAndServerSelection () {
 
         open(dotenv.get("LOGIN_URL"));
+
+        Configuration.holdBrowserOpen = false;
+        Selenide.clearBrowserCookies();
+        Selenide.clearBrowserLocalStorage();
+        refresh();
+
 
         //Login
         $("#user").setValue(dotenv.get("BSL_USER"));

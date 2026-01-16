@@ -23,16 +23,16 @@ public class CashReportsTest extends BaseClassTest {
         $(".applyBtn.btn.btn-sm.btn-primary").click();
         $(".form-control.btn.btn-primary").click();
 
-        $("h2").shouldHave(text("cash report selection"));
+        $("h2").shouldHave(text("Cash Report Selection"));
     }
 
     @Test
     void confirmTillSettlement() {
-        $$("span.bi.bi-x-circle.icon-red").get(0).click();
+        $$("span.bi.bi-x-circle.icon-red").get(2).click();
 
         boolean success = false;
 
-        // Recolectamos inputs una sola vez (o podrías recargar en cada ciclo si cambian)
+        // Recolectamos inputs una sola vez
         ElementsCollection allInputs = $$("input.JSFInputNumber").filter(Condition.visible);
         allInputs.shouldBe(CollectionCondition.sizeGreaterThan(0));
 
@@ -55,7 +55,7 @@ public class CashReportsTest extends BaseClassTest {
             $("[value='Confirm']").shouldBe(Condition.visible, Condition.enabled).click();
 
             // --- Mensaje ---
-            SelenideElement confirmationMessage = $("label#txPopUpMessage").shouldBe(Condition.visible);
+            SelenideElement confirmationMessage = $(".modal-dialog").shouldBe(Condition.visible);
             String msg = confirmationMessage.getText().trim();
             System.out.println("Mensaje recibido: " + msg);
 
@@ -80,7 +80,7 @@ public class CashReportsTest extends BaseClassTest {
 
                 // cerrar modal de error antes de seguir
                 $("button[type='buttonPopUpMessage']")
-                        .shouldBe(Condition.visible, Condition.enabled)
+                        .shouldBe(Condition.visible, Condition.enabled) //CONTINUAR AQUIIIII
                         .click();
 
                 $("#PopUpModal").should(Condition.disappear);

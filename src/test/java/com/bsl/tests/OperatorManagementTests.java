@@ -15,18 +15,14 @@ import static com.codeborne.selenide.WebDriverConditions.urlContaining;
 
 public class OperatorManagementTests extends BaseClassTest{
 
-    @BeforeEach
-    void navigateToOperatorsMenu(){
-
-        sideMenuPage.navigateToModule("menu-item_2", "Management"); //No tienen id los submenuuu
-        webdriver().shouldHave(urlContaining(dotenv.get("OPERATORS_URL")));
-    }
 
     @Test
     void createOperator() {
 
-        String employeeId = "54321";
-        String operatorName = "Automation";
+        sideMenuPage.navigateToModule("menu-item_2", "Management"); //No tienen id los submenuuu
+        webdriver().shouldHave(urlContaining(dotenv.get("OPERATORS_URL")));
+        String employeeId = "09569";
+        String operatorName = "Version1";
         String operatorSurname = "Test";
 
         $(byText("Add new operator")).click();
@@ -60,7 +56,7 @@ public class OperatorManagementTests extends BaseClassTest{
     void editPersonalData (){
 
         $$(".bi.bi-pencil-square").get(1).click();
-        $("#frmEmployeeData\\:employee-name").setValue("Automation");
+        $("#frmEmployeeData\\:employee-name").setValue("PruebasJueves");
         $("#frmEmployeeData\\:updateCashier").click();
         confirmUpdates();
 

@@ -25,7 +25,8 @@ public class LoanReportsTest extends BaseClassTest {
         //Seleccionar el operador a confirmar
         ElementsCollection operatorsList = $$("#current-table tbody tr");
         sleep(2000);
-        operatorsList.get(0).click();
+        //Modificar si estamos obteniendo el error Terminal mobile not found...
+        operatorsList.get(1).click();
 
         //Seleccionar el reporte
         ElementsCollection inputDebit = $$("input.JSFInputNumber").filter(visible);
